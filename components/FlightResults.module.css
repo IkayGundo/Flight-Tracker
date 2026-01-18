@@ -1,0 +1,188 @@
+.card {
+    width: 100%;
+    border-radius: 20px;
+    padding: 2rem;
+    color: white;
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-top: 1rem;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+}
+
+.airline {
+    display: flex;
+    flex-direction: column;
+}
+
+.opLabel {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 0.25rem;
+}
+
+.name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.status {
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ontime {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+}
+
+.delayed {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.scheduled {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+}
+
+.route {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.location {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.code {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to bottom, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.city {
+    color: #94a3b8;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.time {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.date {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.duration {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.timeText {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.line {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    width: 100%;
+    position: relative;
+}
+
+.planeIcon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    padding: 0 0.5rem;
+    color: #94a3b8;
+    font-size: 1.2rem;
+    /* Need to ensure background matches card if line goes through */
+}
+
+/* Hack for plane icon background if transparent is issue */
+/* Actually transparent is fine as long as line is behind.
+   But line is div. Relative.
+*/
+.footer {
+    display: flex;
+    gap: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.infoItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.val {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .route {
+        flex-direction: column;
+        gap: 2rem;
+        align-items: flex-start;
+    }
+
+    .location {
+        text-align: left !important;
+        /* Override inline style */
+    }
+
+    .duration {
+        width: 100%;
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .line {
+        flex: 1;
+    }
+}
